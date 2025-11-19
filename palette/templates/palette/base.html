@@ -1,0 +1,23 @@
+{% load static %}
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Palette App{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'palette/palette.css' %}">
+  <script src="{% static 'palette/palette.js' %}" defer></script>
+  <!-- optional Vibrant for client preview -->
+  <script src="https://unpkg.com/node-vibrant/dist/vibrant.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1><a href="{% url 'palette:upload' %}">Palette</a></h1>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

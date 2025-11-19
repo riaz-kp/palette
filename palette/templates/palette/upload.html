@@ -1,0 +1,28 @@
+{% extends "palette/base.html" %}
+{% block title %}Upload image{% endblock %}
+{% block content %}
+  <h2>Upload image (server-side color extraction)</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Upload</button>
+  </form>
+
+  <h3>Recent uploads</h3>
+  <div class="grid">
+    {% for item in items %}
+      <a class="card" href="{% url 'palette:detail' item.pk %}">
+        <img src="{{ item.image.url }}" alt="">
+        <div class="swatch" style="background: {{ item.get_softened_color }};"></div>
+        <div class="meta">{{ item }}</div>
+      </a>
+    {% empty %}
+      <p>No uploads yet.</p>
+    {% endfor %}
+  </div>
+
+  <hr>
+  <h3>Client-side preview (optional)</h3>
+  <input type="file" id="previewInput" accept="image/*">
+  <div id="previewTile" class="tile">Preview tile</div>
+{% endblock %}

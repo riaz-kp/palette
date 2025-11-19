@@ -1,0 +1,20 @@
+{% extends "palette/base.html" %}
+{% load palette_tags %}
+{% block title %}Detail{% endblock %}
+{% block content %}
+  <p><a href="{% url 'palette:upload' %}">← back</a></p>
+  <h2>{{ item.title }}</h2>
+  <img src="{{ item.image.url }}" alt="" style="max-width:320px; display:block; margin-bottom:16px;">
+  <div class="tile" style="background: {% tile_color item %}; backdrop-filter: blur(12px);">
+    <div class="tile-content">
+      <div class="cover">
+        <img src="{{ item.image.url }}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;">
+      </div>
+      <div class="text">
+        <div class="title">Track name</div>
+        <div class="artist">Artist</div>
+      </div>
+    </div>
+  </div>
+  <p>Stored color: <code>{{ item.softened_rgba }}</code></p>
+{% endblock %}
